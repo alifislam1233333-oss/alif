@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alif Islam — পার্সোনাল পোর্টফোলিও</title>
+  <style>
+    :root{
+      --bg:#02050a; --card:#0f1720; --accent:#6ee7b7; --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:'Noto Sans Bengali',system-ui; color:#e6eef6; background: radial-gradient(ellipse at bottom, #05060f 0%, #01020a 100%); overflow-x:hidden;}
+
+    canvas.bg-space{position:fixed;inset:0;z-index:0;display:block;background:transparent}
+
+    .container{position:relative;z-index:5;max-width:1100px;margin:40px auto;padding:28px;}
+
+    header{display:flex;gap:20px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:16px;overflow:hidden;flex:0 0 120px;background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.04);animation:floaty 6s ease-in-out infinite}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    .intro h1{margin:0;font-size:28px;letter-spacing:0.6px}
+    .intro p{margin:6px 0 0;color:var(--muted)}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.avatar{width:100px;height:100px;flex:0 0 100px}}
+
+    h2{margin:0 0 12px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{padding:8px 10px;background:var(--glass);border-radius:999px;color:var(--accent);font-weight:600;border:1px solid rgba(255,255,255,0.03)}
+
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:var(--accent);font-weight:700;text-decoration:none}
+
+    .type{height:28px;font-weight:600;color:#dffbf0}
+    .cursor{display:inline-block;width:2px;height:22px;background:var(--accent);margin-left:6px;vertical-align:middle;animation:blink 1s step-start infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .contact-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+    .contact-list li{display:flex;align-items:center;gap:10px;color:var(--muted)}
+
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+
+    .code-panel{font-family:ui-monospace,monospace;font-size:13px;background:rgba(0,0,0,0.18);padding:12px;border-radius:8px;color:#c7f7e8;border:1px solid rgba(255,255,255,0.03)}
+
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    .socials{display:flex;gap:8px}
+    .socials a{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);text-decoration:none;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <canvas class="bg-space" id="spaceCanvas"></canvas>
+  <div class="container">
+    <header>
+      <div class="avatar">
+        <img src="https://images.unsplash.com/photo-1606112219348-204d7d8b94ee?q=80&w=600&auto=format&fit=crop" alt="Anime Style Alif">
+      </div>
+      <div class="intro">
+        <h1>Alif Islam — প্রোগ্রামার ও ওয়েব ডেভেলপার</h1>
+        <p>আমি ওয়েব, UI এবং স্পেস-থিম অ্যানিমে ডিজাইন তৈরি করতে ভালোবাসি। নিচে আমার পরিচিতি ও কাজের নমুনা দেখুন।</p>
+        <div style="margin-top:8px">
+          <span class="btn" onclick="scrollToSection('work')">কাজ দেখুন</span>
+          <a class="btn" href="#contact" style="margin-left:8px">যোগাযোগ</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="grid">
+        <section>
+          <h2>শর্ট বায়ো</h2>
+          <p style="color:var(--muted)">আমি আলিফ, বাংলাদেশ থেকে একজন ফুলস্ট্যাক ডেভেলপার — প্রধানত JavaScript, React, Node.js দিয়ে কাজ করি। সুন্দর, দ্রুত ও অ্যানিমেটেড ওয়েব অভিজ্ঞতা তৈরি করতে ভালোবাসি।</p>
+
+          <div style="margin-top:16px">
+            <h2>কৌশলসমূহ</h2>
+            <div class="skills">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS / Animations</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">React</div>
+              <div class="skill">Node.js</div>
+              <div class="skill">Responsive UI</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <h2>কোড উদাহরণ</h2>
+            <div class="code-panel">const hello = () => console.log('হ্যালো, আমি আলিফ — ওয়েব ডেভেলপার');</div>
+          </div>
+
+          <div style="margin-top:18px">
+            <h2 id="work">কিছু কাজ</h2>
+            <ul style="color:var(--muted)">
+              <li>রেস্পন্সিভ ল্যান্ডিং পেজ</li>
+              <li>রিয়েলটাইম চ্যাট অ্যাপ</li>
+              <li>পোর্টফোলিও ওয়েবসাইট</li>
+            </ul>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card" style="margin-bottom:12px">
+            <h2>যোগাযোগ</h2>
+            <ul class="contact-list" id="contact">
+              <li>📧 ইমেইল: <strong>alifislam1233333@gmail.com</strong></li>
+              <li>📱 ফোন: <strong>01345823352</strong></li>
+              <li class="type">আমি: <span id="typed"></span><span class="cursor"></span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>সামাজিক</h2>
+            <div class="socials">
+              <a href="#">GitHub</a>
+              <a href="#">LinkedIn</a>
+              <a href="#">Twitter</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer>© Alif Islam • তৈরি করা হয়েছে স্পেস-থিম ও অ্যানিমে ভাইব নিয়ে।</footer>
+    </main>
+  </div>
+
+  <script>
+    const words=['ওয়েব ডেভেলপার','UI ডিজাইনার','অ্যানিমে প্রেমী','মহাকাশপ্রেমী'];
+    let i=0,j=0;const typed=document.getElementById('typed');
+    function type(){
+      if(i>=words.length)i=0;
+      typed.textContent=words[i].slice(0,j);
+      j++;
+      if(j>words[i].length){setTimeout(()=>{j=0;i++;},800)}
+      setTimeout(type,120);
+    }type();
+
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+    const canvas=document.getElementById('spaceCanvas');
+    const ctx=canvas.getContext('2d');
+    let W=canvas.width=innerWidth,H=canvas.height=innerHeight;
+    window.addEventListener('resize',()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight;});
+
+    const stars=[];
+    for(let i=0;i<300;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2,dx:(Math.random()-0.5)*0.2,dy:(Math.random()-0.5)*0.2});
+    }
+    function drawStars(){
+      ctx.fillStyle='rgba(0,0,15,0.6)';
+      ctx.fillRect(0,0,W,H);
+      for(const s of stars){
+        s.x+=s.dx;s.y+=s.dy;
+        if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y<0)s.y=H;if(s.y>H)s.y=0;
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(255,255,255,'+(0.6+Math.random()*0.4)+')';ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
+  </script>
+</body>
+</html>
